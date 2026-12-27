@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name: Package the file-backed SoftND demo
+on:
+  workflow_dispatch:
+    inputs:
+      publish_tag:
+        description: Optional new tag such as v0.3.0. Leave empty for an artifact only.
+        type: string
+        default: ''
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Parse the PowerShell entry point
+        shell: powershell
+        run: |
+          $errors = $null
+          $tokens = $null
+          $path = (Resolve-Path .\scripts\try-softnd.ps1).Path
+          [void][Management.Automation.Language.Parser]::ParseFile($path,[ref]$tokens,[ref]$errors)
+          if ($errors.Count) { throw "PowerShell parser rejected the demo. $errors" }
+      - name: Check recorded receipts, links, manifests and script identity
+        shell: pwsh
+        run: python -B tests/check_package.py
+      - name: Package tracked files with a digest
+        shell: pwsh
+        run: |
+          git archive --format=zip --prefix=rdma-soft-stack/ -o rdma-soft-stack.zip HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'git archive failed' }
+          $sum = (Get-FileHash rdma-soft-stack.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$sum  rdma-soft-stack.zip" | Set-Content SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rdma-soft-stack
+          if-no-files-found: error
+          path: |
+            rdma-soft-stack.zip
+            SHA256SUMS.txt
+
+  release:
+    needs: package
+    if: inputs.publish_tag != ''
+    runs-on: windows-2022
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: rdma-soft-stack
+      - name: Publish only the explicitly selected release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.publish_tag }}
+        run: |
+          if ($env:RELEASE_TAG -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Expected vMAJOR.MINOR.PATCH' }
+          $expected = ((Get-Content SHA256SUMS.txt -Raw) -split '\s+')[0]
+          if ((Get-FileHash rdma-soft-stack.zip).Hash -ne $expected) { throw 'Checksum mismatch' }
+          gh release create $env:RELEASE_TAG rdma-soft-stack.zip SHA256SUMS.txt --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title $env:RELEASE_TAG --notes "Demo scripts, digests, evidence and documentation. Obtain runtime binaries from the component projects."
+          if ($LASTEXITCODE -ne 0) { throw 'Release creation failed' }

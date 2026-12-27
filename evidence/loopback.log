@@ -1,0 +1,295 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Script sha256=cf56c35042938718f748da40ee6651966701c39a631a5ee5719fdff451cbb708
+[run msvc]
+utc=2026-12-27T10:09:47.7404522Z ps=7.7.0 size_mib=128 port=31686 download=False
+asset=softnd.dll sha256=1ab52fb92069d68800fcc51762af0f4d25340620e7dec13a4b3e646579a4fb1e
+asset=nd-transport.exe sha256=d5c31d0d12d116fb78597b45a7f28d6b92aa85208e116a8066cae99b3c40f1b7
+asset=f5-target.exe sha256=f0dbaefcd4d2fc0ab737b26f20ed8a33d4483aa954492d50ec2b7647d281996e
+start pid=37868 nd-transport.exe probe --require --json
+end pid=37868 exit=0
+{
+  "addresses": [
+    {
+      "address": "127.0.0.1",
+      "notes": [],
+      "prerequisites": {
+        "inbound_read": true,
+        "outbound_read": true,
+        "send_receive": true
+      },
+      "sdk": {
+        "AdapterFlags": 65793,
+        "AdapterId": "0000000000000001",
+        "DeviceId": 1,
+        "InfoVersion": 131072,
+        "InlineRequestThreshold": 256,
+        "LargeRequestThreshold": 1048576,
+        "MaxCalleeData": 56,
+        "MaxCallerData": 56,
+        "MaxCompletionQueueDepth": 1024,
+        "MaxInboundReadLimit": 8,
+        "MaxInitiatorQueueDepth": 1024,
+        "MaxInitiatorSge": 16,
+        "MaxInlineDataSize": 256,
+        "MaxOutboundReadLimit": 8,
+        "MaxReadSge": 16,
+        "MaxReceiveQueueDepth": 1024,
+        "MaxReceiveSge": 16,
+        "MaxRegistrationSize": 1073741824,
+        "MaxSharedReceiveQueueDepth": 1024,
+        "MaxTransferLength": 1048576,
+        "MaxWindowSize": 1073741824,
+        "VendorId": 65535
+      }
+    },
+    {
+      "address": "[::1]",
+      "notes": [],
+      "prerequisites": {
+        "inbound_read": true,
+        "outbound_read": true,
+        "send_receive": true
+      },
+      "sdk": {
+        "AdapterFlags": 65793,
+        "AdapterId": "0000000000000001",
+        "DeviceId": 1,
+        "InfoVersion": 131072,
+        "InlineRequestThreshold": 256,
+        "LargeRequestThreshold": 1048576,
+        "MaxCalleeData": 56,
+        "MaxCallerData": 56,
+        "MaxCompletionQueueDepth": 1024,
+        "MaxInboundReadLimit": 8,
+        "MaxInitiatorQueueDepth": 1024,
+        "MaxInitiatorSge": 16,
+        "MaxInlineDataSize": 256,
+        "MaxOutboundReadLimit": 8,
+        "MaxReadSge": 16,
+        "MaxReceiveQueueDepth": 1024,
+        "MaxReceiveSge": 16,
+        "MaxRegistrationSize": 1073741824,
+        "MaxSharedReceiveQueueDepth": 1024,
+        "MaxTransferLength": 1048576,
+        "MaxWindowSize": 1073741824,
+        "VendorId": 65535
+      }
+    }
+  ],
+  "errors": [],
+  "provider": "softnd",
+  "schema_version": 1,
+  "status": "complete",
+  "transport": "networkdirect-v2"
+}
+
+start pid=20492 f5-target.exe -softnd-target 31686 ns-099c44c77cb94e9c8f5ae1a6798b417a.img 128
+target=listening on 127.0.0.1:31686
+start pid=38556 f5-target.exe -softnd-verify 31686 128
+end pid=38556 exit=0
+provider=softnd transport=networkdirect-v2 adapter=1 max_bytes=1048576 port=31686 bytes=134217728
+PASS host bytes=134217728 chunk=65536 writes=2048 reads=2048 flushes=2 windows=4099 write_us=137002 flush_us=41603 read_us=114594 input_sha256=0f038799d0ab4d1b157a3cc1180ed2dd8d4af7cf49bf69f2dbc941ac29cfcc0a readback_sha256=0f038799d0ab4d1b157a3cc1180ed2dd8d4af7cf49bf69f2dbc941ac29cfcc0a
+
+end pid=20492 exit=0
+provider=softnd transport=networkdirect-v2 adapter=1 max_bytes=1048576 port=31686 bytes=134217728
+PASS target bytes=134217728 written=134217728 read=134217728 flushes=2 rdma_reads=2050 rdma_writes=2049 disk_sha256=0f038799d0ab4d1b157a3cc1180ed2dd8d4af7cf49bf69f2dbc941ac29cfcc0a
+
+Get-FileHash bytes=134217728 sha256=0f038799d0ab4d1b157a3cc1180ed2dd8d4af7cf49bf69f2dbc941ac29cfcc0a
+Temporary image removed.
+PASS SoftND F5 128 MiB, 2048 WRITE, 2 FLUSH, 2048 READ, SHA-256 0f038799d0ab4d1b157a3cc1180ed2dd8d4af7cf49bf69f2dbc941ac29cfcc0a
+
+[run gnu]
+utc=2026-12-27T10:09:50.7615789Z ps=7.7.0 size_mib=128 port=31686 download=False
+asset=softnd.dll sha256=1ab52fb92069d68800fcc51762af0f4d25340620e7dec13a4b3e646579a4fb1e
+asset=nd-transport.exe sha256=2f096bf5b7ddf1167d9a75d769279b7c70d33a349a861d116c23568fbcacb268
+asset=f5-target.exe sha256=a6101b29ca10ca74ff33c49800f9fcf729abf3f5550a08e14023f88d703b7679
+start pid=33992 nd-transport.exe probe --require --json
+end pid=33992 exit=0
+{
+  "addresses": [
+    {
+      "address": "127.0.0.1",
+      "notes": [],
+      "prerequisites": {
+        "inbound_read": true,
+        "outbound_read": true,
+        "send_receive": true
+      },
+      "sdk": {
+        "AdapterFlags": 65793,
+        "AdapterId": "0000000000000001",
+        "DeviceId": 1,
+        "InfoVersion": 131072,
+        "InlineRequestThreshold": 256,
+        "LargeRequestThreshold": 1048576,
+        "MaxCalleeData": 56,
+        "MaxCallerData": 56,
+        "MaxCompletionQueueDepth": 1024,
+        "MaxInboundReadLimit": 8,
+        "MaxInitiatorQueueDepth": 1024,
+        "MaxInitiatorSge": 16,
+        "MaxInlineDataSize": 256,
+        "MaxOutboundReadLimit": 8,
+        "MaxReadSge": 16,
+        "MaxReceiveQueueDepth": 1024,
+        "MaxReceiveSge": 16,
+        "MaxRegistrationSize": 1073741824,
+        "MaxSharedReceiveQueueDepth": 1024,
+        "MaxTransferLength": 1048576,
+        "MaxWindowSize": 1073741824,
+        "VendorId": 65535
+      }
+    },
+    {
+      "address": "[::1]",
+      "notes": [],
+      "prerequisites": {
+        "inbound_read": true,
+        "outbound_read": true,
+        "send_receive": true
+      },
+      "sdk": {
+        "AdapterFlags": 65793,
+        "AdapterId": "0000000000000001",
+        "DeviceId": 1,
+        "InfoVersion": 131072,
+        "InlineRequestThreshold": 256,
+        "LargeRequestThreshold": 1048576,
+        "MaxCalleeData": 56,
+        "MaxCallerData": 56,
+        "MaxCompletionQueueDepth": 1024,
+        "MaxInboundReadLimit": 8,
+        "MaxInitiatorQueueDepth": 1024,
+        "MaxInitiatorSge": 16,
+        "MaxInlineDataSize": 256,
+        "MaxOutboundReadLimit": 8,
+        "MaxReadSge": 16,
+        "MaxReceiveQueueDepth": 1024,
+        "MaxReceiveSge": 16,
+        "MaxRegistrationSize": 1073741824,
+        "MaxSharedReceiveQueueDepth": 1024,
+        "MaxTransferLength": 1048576,
+        "MaxWindowSize": 1073741824,
+        "VendorId": 65535
+      }
+    }
+  ],
+  "errors": [],
+  "provider": "softnd",
+  "schema_version": 1,
+  "status": "complete",
+  "transport": "networkdirect-v2"
+}
+
+start pid=34024 f5-target.exe -softnd-target 31686 ns-63a01c119b3c4078a0b0aeaf01e03778.img 128
+target=listening on 127.0.0.1:31686
+start pid=36052 f5-target.exe -softnd-verify 31686 128
+end pid=36052 exit=0
+provider=softnd transport=networkdirect-v2 adapter=1 max_bytes=1048576 port=31686 bytes=134217728
+PASS host bytes=134217728 chunk=65536 writes=2048 reads=2048 flushes=2 windows=4099 write_us=107811 flush_us=38401 read_us=105421 input_sha256=0f038799d0ab4d1b157a3cc1180ed2dd8d4af7cf49bf69f2dbc941ac29cfcc0a readback_sha256=0f038799d0ab4d1b157a3cc1180ed2dd8d4af7cf49bf69f2dbc941ac29cfcc0a
+
+end pid=34024 exit=0
+provider=softnd transport=networkdirect-v2 adapter=1 max_bytes=1048576 port=31686 bytes=134217728
+PASS target bytes=134217728 written=134217728 read=134217728 flushes=2 rdma_reads=2050 rdma_writes=2049 disk_sha256=0f038799d0ab4d1b157a3cc1180ed2dd8d4af7cf49bf69f2dbc941ac29cfcc0a
+
+Get-FileHash bytes=134217728 sha256=0f038799d0ab4d1b157a3cc1180ed2dd8d4af7cf49bf69f2dbc941ac29cfcc0a
+Temporary image removed.
+PASS SoftND F5 128 MiB, 2048 WRITE, 2 FLUSH, 2048 READ, SHA-256 0f038799d0ab4d1b157a3cc1180ed2dd8d4af7cf49bf69f2dbc941ac29cfcc0a
+
+[run powershell51]
+utc=2026-12-27T10:12:01.0317084Z ps=5.1.26100.10248 size_mib=128 port=31686 download=False
+asset=softnd.dll sha256=1ab52fb92069d68800fcc51762af0f4d25340620e7dec13a4b3e646579a4fb1e
+asset=nd-transport.exe sha256=d5c31d0d12d116fb78597b45a7f28d6b92aa85208e116a8066cae99b3c40f1b7
+asset=f5-target.exe sha256=f0dbaefcd4d2fc0ab737b26f20ed8a33d4483aa954492d50ec2b7647d281996e
+start pid=1252 nd-transport.exe probe --require --json
+end pid=1252 exit=0
+{
+  "addresses": [
+    {
+      "address": "127.0.0.1",
+      "notes": [],
+      "prerequisites": {
+        "inbound_read": true,
+        "outbound_read": true,
+        "send_receive": true
+      },
+      "sdk": {
+        "AdapterFlags": 65793,
+        "AdapterId": "0000000000000001",
+        "DeviceId": 1,
+        "InfoVersion": 131072,
+        "InlineRequestThreshold": 256,
+        "LargeRequestThreshold": 1048576,
+        "MaxCalleeData": 56,
+        "MaxCallerData": 56,
+        "MaxCompletionQueueDepth": 1024,
+        "MaxInboundReadLimit": 8,
+        "MaxInitiatorQueueDepth": 1024,
+        "MaxInitiatorSge": 16,
+        "MaxInlineDataSize": 256,
+        "MaxOutboundReadLimit": 8,
+        "MaxReadSge": 16,
+        "MaxReceiveQueueDepth": 1024,
+        "MaxReceiveSge": 16,
+        "MaxRegistrationSize": 1073741824,
+        "MaxSharedReceiveQueueDepth": 1024,
+        "MaxTransferLength": 1048576,
+        "MaxWindowSize": 1073741824,
+        "VendorId": 65535
+      }
+    },
+    {
+      "address": "[::1]",
+      "notes": [],
+      "prerequisites": {
+        "inbound_read": true,
+        "outbound_read": true,
+        "send_receive": true
+      },
+      "sdk": {
+        "AdapterFlags": 65793,
+        "AdapterId": "0000000000000001",
+        "DeviceId": 1,
+        "InfoVersion": 131072,
+        "InlineRequestThreshold": 256,
+        "LargeRequestThreshold": 1048576,
+        "MaxCalleeData": 56,
+        "MaxCallerData": 56,
+        "MaxCompletionQueueDepth": 1024,
+        "MaxInboundReadLimit": 8,
+        "MaxInitiatorQueueDepth": 1024,
+        "MaxInitiatorSge": 16,
+        "MaxInlineDataSize": 256,
+        "MaxOutboundReadLimit": 8,
+        "MaxReadSge": 16,
+        "MaxReceiveQueueDepth": 1024,
+        "MaxReceiveSge": 16,
+        "MaxRegistrationSize": 1073741824,
+        "MaxSharedReceiveQueueDepth": 1024,
+        "MaxTransferLength": 1048576,
+        "MaxWindowSize": 1073741824,
+        "VendorId": 65535
+      }
+    }
+  ],
+  "errors": [],
+  "provider": "softnd",
+  "schema_version": 1,
+  "status": "complete",
+  "transport": "networkdirect-v2"
+}
+
+start pid=8380 f5-target.exe -softnd-target 31686 ns-0feb55d23a844c0dbfbef236bed0c2a1.img 128
+target=listening on 127.0.0.1:31686
+start pid=34256 f5-target.exe -softnd-verify 31686 128
+end pid=34256 exit=0
+provider=softnd transport=networkdirect-v2 adapter=1 max_bytes=1048576 port=31686 bytes=134217728
+PASS host bytes=134217728 chunk=65536 writes=2048 reads=2048 flushes=2 windows=4099 write_us=145277 flush_us=42009 read_us=126363 input_sha256=0f038799d0ab4d1b157a3cc1180ed2dd8d4af7cf49bf69f2dbc941ac29cfcc0a readback_sha256=0f038799d0ab4d1b157a3cc1180ed2dd8d4af7cf49bf69f2dbc941ac29cfcc0a
+
+end pid=8380 exit=0
+provider=softnd transport=networkdirect-v2 adapter=1 max_bytes=1048576 port=31686 bytes=134217728
+PASS target bytes=134217728 written=134217728 read=134217728 flushes=2 rdma_reads=2050 rdma_writes=2049 disk_sha256=0f038799d0ab4d1b157a3cc1180ed2dd8d4af7cf49bf69f2dbc941ac29cfcc0a
+
+Get-FileHash bytes=134217728 sha256=0f038799d0ab4d1b157a3cc1180ed2dd8d4af7cf49bf69f2dbc941ac29cfcc0a
+Temporary image removed.
+PASS SoftND F5 128 MiB, 2048 WRITE, 2 FLUSH, 2048 READ, SHA-256 0f038799d0ab4d1b157a3cc1180ed2dd8d4af7cf49bf69f2dbc941ac29cfcc0a
