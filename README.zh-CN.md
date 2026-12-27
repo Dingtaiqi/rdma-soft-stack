@@ -7,6 +7,8 @@
 
 ## 10 分钟体验
 
+**使用手动工作流产物时**，请按[离线解包指南](docs/offline.md)校验两个 ZIP，并使用同次构建的 `softnd-demo.json`。下列步骤适用于本次实测的二进制文件。
+
 1. 在本仓库根目录打开 64 位 PowerShell 5.1 或更高版本。选择一个可写的本地目录，为临时文件预留 128 MiB，另留日志空间。两个进程共用当前登录会话，无需管理员权限。
 2. 将 `softnd.dll`、`nd-transport.exe` 和 `f5-target.exe` 放在 `bin` 中，或用 `-ProgramDirectory` 指定可信的现有目录。两个程序都要启用 `softnd` 功能。审阅包的 `rust\msvc` 存放 MSVC 目标，`rust` 存放 GNU 目标。需要自行编译时见[构建方法](evidence/demo.md#build)。
 3. 使用本次验证的 MSVC 文件时运行以下命令。GNU 版换用 `windows-x64-gnu.json`。每次选择新的结果目录。
@@ -46,7 +48,7 @@ flowchart TB
 
 ## 可选的发行文件下载
 
-本地模式无需联网。若已发布三个独立的 Windows x64 二进制，可用可信的本地 JSON 清单为每项加入 HTTPS `url` 和另行核对的 SHA-256。请保留 [MSVC 示例](manifests/windows-x64-msvc.json)或 [GNU 示例](manifests/windows-x64-gnu.json)中的三个文件名。示例不预设任何托管地址。若仅有 ZIP 包，请先解压到 `bin`，走本地模式。
+本地模式无需联网。若已发布三个独立的 Windows x64 二进制，可用可信的本地 JSON 清单为每项加入 HTTPS `url` 和另行核对的 SHA-256。请保留 [MSVC 示例](manifests/windows-x64-msvc.json)或 [GNU 示例](manifests/windows-x64-gnu.json)中的三个文件名。示例不预设任何托管地址。若仅有可信 ZIP 包，请先解压到全新目录并使用本地模式，保留同包的 DLL。
 
 ```powershell
 .\scripts\try-softnd.ps1 -ManifestPath .\my-release.json -Download -OutputDirectory .\release-results

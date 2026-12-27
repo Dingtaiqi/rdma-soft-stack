@@ -56,6 +56,10 @@ Rust consumer `0ad464fe66561217127da5cc07e345933bacd4b0`, Windows x64, GNU and M
 
 The executable revision was `b4f63b13282bb4b0fb7ace120324e93f05e30258`. The component report at `9305bc921ac98aff47a739290d09e4aff595c5cf` is `evidence/softnd-loopback-2026-12-27.md`. The original GUI and hardware configuration are separate from this test.
 
+Run the command below from the rdmaio checkout. It uses the MinGW-w64 cross-build directory. For an existing MSBuild `Release-SoftND|x64` build set `-BinDir .\rdmaio\x64\Release-SoftND`. For a workflow ZIP, point `-BinDir` at the extracted folder containing `rdmaio.exe`, `rdma_transfer.dll`, `softnd.dll` and the four examples. Use `revision` from its `BUILD-INFO.log` in place of the measured revision below.
+
+以下命令在 rdmaio 仓库根目录执行。MinGW 交叉编译输出到 `.\x64\Release-SoftND`，MSBuild 输出到 `.\rdmaio\x64\Release-SoftND`。使用工作流 ZIP 时，把 `-BinDir` 指向解压后包含七个程序文件的目录，将 `-Revision` 换成包内 `BUILD-INFO.log` 的 `revision`，并保留原配的两个 DLL。
+
 ```powershell
 .\tests\run-softnd.ps1 -BinDir .\x64\Release-SoftND -ReportDir .\new-results -Repeats 3 -MemoryCycles 80 -Revision b4f63b13282bb4b0fb7ace120324e93f05e30258
 ```

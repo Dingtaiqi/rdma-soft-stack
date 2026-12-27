@@ -7,6 +7,8 @@ Run a file-backed NVMe-oF session on one Windows x64 machine without an RDMA car
 
 ## Ten-minute walkthrough
 
+**Using manual workflow artifacts?** Follow the [offline package guide](docs/offline.md) to unpack both ZIPs and verify the matching `softnd-demo.json`. The steps below use the binaries from the recorded local tests.
+
 1. Open **64-bit PowerShell 5.1 or later** in this checkout. Choose a writable directory on a local drive with at least 128 MiB available plus free space for logs. Both test processes run in the current login session. No elevation is required.
 2. Put `softnd.dll`, `nd-transport.exe` and `f5-target.exe` together in `bin`, or point `-ProgramDirectory` at an existing trusted folder. The executables must be built with the `softnd` feature. A review bundle places the MSVC binaries in `rust\msvc` and the GNU binaries in `rust`. [Pinned build instructions](evidence/demo.md#build) are included.
 3. For the measured MSVC artifacts run the following command. For the GNU artifacts switch the manifest name to `windows-x64-gnu.json`. Each invocation needs a new output folder.
@@ -46,7 +48,7 @@ Solid arrows describe implemented paths. The dashed edge requires a future peer 
 
 ## Optional pinned downloads
 
-Local mode never requests a release. For published, **raw** x64 binaries, supply a trusted local JSON manifest with one HTTPS `url` per asset and independently verified SHA-256 values. Keep the exact three names in the [MSVC example](manifests/windows-x64-msvc.json) or [GNU example](manifests/windows-x64-gnu.json). These reference manifests deliberately contain no hosting URLs. Distributions may publish ZIP files instead. Extract those yourself into `bin` and use local mode.
+Local mode never requests a release. For published, **raw** x64 binaries, supply a trusted local JSON manifest with one HTTPS `url` per asset and independently verified SHA-256 values. Keep the exact three names in the [MSVC example](manifests/windows-x64-msvc.json) or [GNU example](manifests/windows-x64-gnu.json). These reference manifests deliberately contain no hosting URLs. Distributions may publish ZIP files instead. Extract a trusted ZIP into a fresh directory and use local mode. Keep the DLL from the same package.
 
 ```powershell
 .\scripts\try-softnd.ps1 -ManifestPath .\my-release.json -Download -OutputDirectory .\release-results
