@@ -1,0 +1,23 @@
+{
+  "SPDX-License-Identifier": "MIT OR Apache-2.0",
+  "schema": 1,
+  "target": "x86_64-pc-windows-gnu",
+  "sources": {
+    "softnd": "26d2003216d485382e53dd225c40c15903b94e80",
+    "nvmeof-windows-nd": "0ad464fe66561217127da5cc07e345933bacd4b0"
+  },
+  "assets": [
+    {
+      "name": "softnd.dll",
+      "sha256": "1ab52fb92069d68800fcc51762af0f4d25340620e7dec13a4b3e646579a4fb1e"
+    },
+    {
+      "name": "nd-transport.exe",
+      "sha256": "2f096bf5b7ddf1167d9a75d769279b7c70d33a349a861d116c23568fbcacb268"
+    },
+    {
+      "name": "f5-target.exe",
+      "sha256": "a6101b29ca10ca74ff33c49800f9fcf729abf3f5550a08e14023f88d703b7679"
+    }
+  ]
+}
