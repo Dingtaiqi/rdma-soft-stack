@@ -48,6 +48,14 @@ Solid arrows describe implemented paths. The dashed edge requires a future peer 
 
 ## Optional pinned downloads
 
+The NVMe-oF workflow at `c2fe85e` can stage a local ZIP or publish a
+versioned F5 set. Its `softnd_e2e` switch selects the loopback tests.
+Leave `softnd_release_tag` empty to keep the files as an artifact.
+A maintainer who explicitly supplies a new version tag requests a release
+after the tests and file checks. Only the release form of `softnd-demo.json`
+contains download URLs. Keep the manifest for that exact version alongside
+the demo script and use it as `my-release.json` below.
+
 Local mode never requests a release. For published, **raw** x64 binaries, supply a trusted local JSON manifest with one HTTPS `url` per asset and independently verified SHA-256 values. Keep the exact three names in the [MSVC example](manifests/windows-x64-msvc.json) or [GNU example](manifests/windows-x64-gnu.json). These reference manifests deliberately contain no hosting URLs. Distributions may publish ZIP files instead. Extract a trusted ZIP into a fresh directory and use local mode. Keep the DLL from the same package.
 
 ```powershell

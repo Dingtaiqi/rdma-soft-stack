@@ -8,7 +8,7 @@ The demo needs two packages. Obtain them from trusted runs, then disconnect if d
 | Package / 来源 | What to keep / 所需内容 |
 | --- | --- |
 | `rdma-soft-stack` → `Package the file-backed SoftND demo` | Leave `publish_tag` blank for an artifact only. Extract the outer artifact. It contains `rdma-soft-stack.zip` and `SHA256SUMS.txt`. 留空标签只生成附件。解压外层附件，保留脚本压缩包和校验文件。 |
-| `nvmeof-windows-nd` → `ci` | Enable `softnd_e2e` and select a matching SoftND checkout. The default pin comes from `src/softnd.lock`. Extract the successful `softnd-e2e-<commit>` artifact and keep its entire `distribution` directory. 勾选软件回环选项，默认使用锁文件中的 SoftND 提交。解压成功任务的附件，保留完整的 `distribution` 目录。 |
+| `nvmeof-windows-nd` → `ci` | Enable `softnd_e2e`, leave `softnd_release_tag` empty and select a matching SoftND checkout. The default pin comes from `src/softnd.lock`. Extract the successful `softnd-e2e-<commit>` artifact and keep its entire `distribution` directory. 勾选软件回环选项并留空发布标签，默认使用锁文件中的 SoftND 提交。解压成功任务的附件，保留完整的 `distribution` 目录。 |
 
 Place the files as shown below on a writable local drive. The actual inner ZIP name ends with the first 12 digits of the NVMe-oF commit. Use one run per directory. The JSON file sits **beside** the inner ZIP. Keep the DLL from this same ZIP with both Rust programs. Copying another component's `softnd.dll` here can break the tested combination.
 

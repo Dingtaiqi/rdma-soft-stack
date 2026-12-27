@@ -20,6 +20,12 @@ For all four runs the JSON contained `iterations=1000000`, `large_pairs=367`, `s
 
 ## SoftND
 
+The final rerun with the demo DLL (`1ab52fb9…`) used the same command
+lines below, plus `.\softnd-sdk-v4.exe --rounds 4096`. All 4,097 samples
+including the initial baseline reported 80 handles and `unload=S_OK`.
+See the SoftND repository at `5fb652c`, `conformance/softnd-v4.md`.
+最终复测另有 36 组 KV 场景，完成 1,036,800 次提交，24 次单客户端故障期间其余客户端均完成计划请求。
+
 For the existing NDv2 conformance suite use the SoftND `f7753fbe93416b0ab298b55eaf2ae981310e2175` binaries and the same DLL in both processes. The C++ SDK client is built against Microsoft ND2 headers. The release validation used `softnd.dll` digest `28a94c84018ab2b537398297562da574ffae70683c59ddfab54ba4095ace7cda`. The later loader test used the DLL pinned by this demo.
 
 ```powershell

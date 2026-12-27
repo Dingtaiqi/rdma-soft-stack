@@ -48,6 +48,8 @@ flowchart TB
 
 ## 可选的发行文件下载
 
+NVMe-oF 仓库的 `c2fe85e` 工作流支持两种交付方式。选择 `softnd_e2e` 后，留空 `softnd_release_tag` 只保留本次构建的附件。维护者明确填写全新版本标签时，才会在通过测试与包校验后申请发布。只有发布版 `softnd-demo.json` 含有三个配套的下载地址。请从可信发行版取得对应清单，以下示例将其命名为 `my-release.json`。
+
 本地模式无需联网。若已发布三个独立的 Windows x64 二进制，可用可信的本地 JSON 清单为每项加入 HTTPS `url` 和另行核对的 SHA-256。请保留 [MSVC 示例](manifests/windows-x64-msvc.json)或 [GNU 示例](manifests/windows-x64-gnu.json)中的三个文件名。示例不预设任何托管地址。若仅有可信 ZIP 包，请先解压到全新目录并使用本地模式，保留同包的 DLL。
 
 ```powershell
